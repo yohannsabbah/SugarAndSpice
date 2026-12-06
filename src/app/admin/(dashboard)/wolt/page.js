@@ -7,6 +7,7 @@ import {
   getReviewBreakdownByMonth,
 } from '@/lib/db/wolt'
 import UploadCard from './UploadCard'
+import WoltApiCard from './WoltApiCard'
 import { prettyCategory } from '@/lib/itemCategories'
 import { periodDates } from '@/lib/parsers/wolt/period'
 import './wolt.css'
@@ -163,6 +164,7 @@ export default async function WoltInsightsPage({ searchParams }) {
   if (!latest) {
     return (
       <div className="stack" style={{ gap: 20 }}>
+        <WoltApiCard sp={sp} />
         <UploadAndStatusCard periods={statusPeriods} hasItemsCsv={hasItemsCsv} />
         <div className="card">
           <h2 className="section-h2">No Wolt data for {monthLabel}</h2>
@@ -213,6 +215,7 @@ export default async function WoltInsightsPage({ searchParams }) {
           {totalMonths} month{totalMonths > 1 ? 's' : ''} of data loaded
         </span>
       </div>
+      <WoltApiCard sp={sp} />
 
       <UploadAndStatusCard periods={statusPeriods} hasItemsCsv={hasItemsCsv} />
 

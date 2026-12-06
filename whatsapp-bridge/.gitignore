@@ -1,0 +1,6 @@
+node_modules/
+.env
+
+# The WhatsApp session, the parked photos and the state file.
+# data/auth is the linked-device identity — treat it like a password.
+data/
